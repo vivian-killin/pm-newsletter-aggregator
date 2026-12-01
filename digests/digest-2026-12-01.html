@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivian's PM Skills Digest — Tuesday, December 01, 2026</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Karla', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fdf2f7;
+      color: #3b2340;
+      line-height: 1.7;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #fffbfd, #fdf2f7);
+      border-bottom: 1px solid #f3d9e7;
+      padding: 2.6rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; }
+    .header .tagline { font-size: 0.95rem; font-style: italic; color: #8a6b7d; margin-top: 0.35rem; }
+    .header .updated {
+      display: inline-block; margin-top: 0.9rem;
+      font-size: 0.8rem; font-weight: 600;
+      background: #ffeef6; color: #c2437f;
+      padding: 0.35rem 1rem; border-radius: 999px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+
+    /* ── Quiet week banner ── */
+    .quiet-banner {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #fffaf0; border: 1px solid #f0e0bd; border-radius: 16px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+      font-size: 0.9rem; color: #7a5f14; line-height: 1.6;
+    }
+    .quiet-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── Digest meta line ── */
+    .digest-meta { font-size: 0.82rem; color: #a68a99; text-align: center; margin-bottom: 1rem; }
+
+    /* ── Jump nav ── */
+    .digest-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .digest-nav a {
+      display: inline-block; padding: 7px 15px;
+      font-size: 0.79rem; font-weight: 600; color: #8a5f7a;
+      background: #fffbfd; border: 1px solid #f0d3e3;
+      border-radius: 999px; text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .digest-nav a:hover { background: #e0559a; color: #fff; border-color: #e0559a; }
+    .digest-nav a.tp-nav { background: #f6f0ff; border-color: #ddd0f5; color: #7a5fbd; }
+    .digest-nav a.tp-nav:hover { background: #7a5fbd; color: #fff; border-color: #7a5fbd; }
+
+    /* ── Creator + thought-provoker cards ── */
+    .creator, .thought-provoker {
+      background: #fffdfb; border: 1px solid #f3d9e7;
+      border-radius: 18px; padding: 1.4rem 1.5rem; margin-bottom: 0.9rem;
+      box-shadow: 0 8px 22px rgba(224, 85, 154, 0.07);
+    }
+    .thought-provoker { background: #fffaf0; border-color: #f0e0bd; box-shadow: none; }
+
+    .creator-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 0.2rem;
+    }
+    .creator-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+    .thought-provoker .creator-header h2 { color: #4a3a1a; }
+    .date-badge {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 600;
+      color: #c2437f; background: #ffeef6;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .thought-provoker .date-badge { color: #a07800; background: #fdf0d3; }
+    .badge-hot {
+      display: inline-block; background: #e0559a; color: #fff;
+      font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .creator-headline { font-size: 0.86rem; color: #9a7a8b; font-style: italic; margin-bottom: 0.85rem; }
+    .thought-provoker .creator-headline { color: #9a875f; }
+
+    /* ── TL;DR block ── */
+    .tldr {
+      background: #f7f2ff; border-left: 4px solid #9a86d6;
+      border-radius: 0 12px 12px 0; padding: 0.75rem 0.95rem;
+      font-size: 0.86rem; color: #3b2340; line-height: 1.68;
+      margin-bottom: 0.7rem;
+    }
+    .tldr-label {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #7a5fbd; display: block; margin-bottom: 5px;
+    }
+    .thought-provoker .tldr { background: #fffdf6; border-color: #d9b154; }
+    .thought-provoker .tldr-label { color: #a07800; }
+
+    /* ── Collapsible body ── */
+    details { margin-top: 4px; }
+    summary {
+      cursor: pointer; font-size: 0.79rem; font-weight: 700; color: #e0559a;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+      user-select: none; padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '↓ '; }
+    details[open] summary::before { content: '↑ '; }
+    details[open] summary { margin-bottom: 0.7rem; }
+    .thought-provoker summary { color: #a07800; }
+
+    .detail-body p { font-size: 0.875rem; color: #5c4a55; line-height: 1.75; margin-bottom: 0.7rem; }
+    .detail-body ul, .detail-body ol { font-size: 0.875rem; color: #5c4a55; padding-left: 1.2rem; margin-bottom: 0.7rem; }
+    .detail-body li { margin-bottom: 0.4rem; }
+    .detail-body blockquote {
+      border-left: 3px solid #f0d3e3; padding: 0.3rem 0.9rem;
+      color: #8a6b7d; font-style: italic; font-size: 0.86rem; margin: 0.5rem 0;
+    }
+
+    .creator-links { margin-top: 0.9rem; }
+    .creator-links a {
+      display: inline-block; background: #e0559a; color: #fff;
+      text-decoration: none; font-size: 0.79rem; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px;
+    }
+    .creator-links a:hover { background: #c2437f; }
+    .thought-provoker .creator-links a { background: #a07800; }
+    .thought-provoker .creator-links a:hover { background: #856300; }
+    .creator-links span { color: #e8cbdb; margin: 0 6px; }
+
+    /* ── Top pick ── */
+    .top-pick {
+      background: linear-gradient(135deg, #ffc2dd, #d9c8f5 55%, #bcd8f8);
+      border: none; border-radius: 20px;
+      padding: 1.5rem 1.6rem; margin-bottom: 1.25rem;
+      color: #3b2340;
+    }
+    .top-pick-label {
+      font-family: 'Playfair Display', serif; font-size: 0.88rem; font-style: italic;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .top-pick-content { font-size: 0.98rem; line-height: 1.68; }
+
+    /* ── No updates fallback ── */
+    .no-updates { text-align: center; padding: 3rem 1rem; font-size: 0.9rem; color: #bfa3b3; }
+
+    .footer {
+      text-align: center; padding: 1.6rem;
+      font-size: 0.8rem; color: #bfa3b3; border-top: 1px solid #f3d9e7;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 1.6rem 1rem 1.3rem; }
+      .header h1 { font-size: 1.35rem; }
+      .container { padding: 1rem 0.9rem 2.5rem; }
+      .creator, .thought-provoker, .top-pick { padding: 1.05rem 1.05rem; border-radius: 16px; }
+      .creator-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .creator-header h2 { font-size: 1.2rem; }
+      .digest-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+      .digest-nav a { flex-shrink: 0; padding: 10px 15px; }
+      .creator-links a { display: block; text-align: center; padding: 13px 18px; }
+      summary { padding: 9px 0; font-size: 0.85rem; }
+      .quiet-banner { font-size: 0.87rem; padding: 0.9rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Vivian's PM Skills Digest</h1>
+    <div class="tagline">What the best PM &amp; AI thinkers are saying</div>
+    <div class="updated">Updated Tuesday, December 01, 2026</div>
+  </div>
+
+  <div class="container">
+    <div class="top-pick">
+  <div class="top-pick-label">🔥 Top pick this issue</div>
+  <div class="top-pick-content">Ethan Mollick identifies a critical gap: most AI tools work brilliantly for individual tasks, but organizations are still using them as single-player tools in a multiplayer world. For PMs, this means the real competitive advantage isn't adopting AI—it's redesigning workflows and team structures so AI agents can collaborate across functions and compound their impact at scale.</div>
+</div>
+
+<div class="digest-meta">20 thought leaders tracked &nbsp;·&nbsp; 5 had updates this issue</div>
+
+<nav class="digest-nav">
+  <a href="#ethan">Ethan Mollick</a>
+  <a href="#lenny">Lenny Rachitsky</a>
+  <a href="#peter">Peter Yang</a>
+  <a href="#teresa">Teresa Torres</a>
+  <a href="#swyx">Swyx</a>
+  <a href="#thought-provokers" class="tp-nav">📚 Thought Provokers</a>
+</nav>
+
+<div class="creator" id="ethan">
+  <div class="creator-header"><h2>Ethan Mollick</h2><span class="date-badge">Nov 30</span></div>
+  <div class="creator-headline">Single-player AIs in a multiplayer world</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Most teams are using AI as point solutions rather than orchestrating AI across functions. The next wave of competitive advantage comes from designing AI workflows where agents work together—and that requires rethinking how teams coordinate, not just swapping in a better model.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Mollick argues that organizations have adopted AI tools individually—one department uses it for customer service, another for content, another for code—but these implementations rarely talk to each other. Each AI is optimized for a single task in isolation. The real leverage comes when multiple AI agents can read each other's outputs, correct course based on collective context, and compound their impact.</p><p>For product leaders, this is a structural insight: the gap between single-player and multiplayer AI isn't a technology problem. It's a workflow and organizational design problem. PMs need to map where information flows between teams, design systems where AI can operate transparently across those boundaries, and create feedback loops so agents improve based on downstream outcomes, not just immediate task completion.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="lenny">
+  <div class="creator-header"><h2>Lenny Rachitsky</h2><span class="date-badge">Nov 29</span></div>
+  <div class="creator-headline">What it feels like to be a working engineer at the end of 2026</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Simon Willison reflects on how the job of an engineer has changed more in the past year than in his previous 26 years combined. The shift from coding-as-the-bottleneck to prompting-as-the-skill, plus the emergence of "AI mania" (building things you don't need), means PMs must now actively shape how teams use AI—or risk shipping waste at velocity.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Willison describes the state of being a working engineer in late 2026: AI tools have flipped the constraint from coding speed to taste and judgment. He introduces "AI mania"—the intoxicating experience of building features and experiments just because you can, without pausing to validate they matter. This creates a new kind of waste: not slow delivery, but fast delivery of things nobody needed.</p><p>The podcast also covers how AI has cracked game development (vibe coding from one-line prompts) and revisits assumptions engineers thought were settled, like prompt injection being theoretically impossible. For PMs, the implication is clear: your job is no longer to unblock engineers or manage scope creep from ambition. It's to be the forcing function that separates signal (what customers actually need) from the noise (what's fun to build with AI). Teams now need a marketing co-founder or PM who can keep up with the speed of AI-assisted creation.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.lennysnewsletter.com/p/an-ai-state-of-the-union" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="peter">
+  <div class="creator-header"><h2>Peter Yang</h2><span class="date-badge">Nov 29</span></div>
+  <div class="creator-headline">How Snowflake's engineering org went AI native, from letting chaos reign to agents fully writing close to half of its commits</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Vivek Raghunathan on Snowflake's shift to an AI-native engineering org: they moved from treating AI as a tool to embedding it into the entire development process. The result is agents writing ~50% of commits, but the real win is clarity on which problems still require human judgment and which are now ripe for full automation.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Raghunathan describes how Snowflake's 2,500-engineer AI software factory evolved from experimentation to systematic integration. Rather than bolting AI on top of existing processes, they redesigned workflows around what AI agents do well: routine implementation, refactoring, testing, and documentation. The scale—agents contributing nearly half of all commits—reveals that the bottleneck is no longer code volume, but code direction and architectural decisions.</p><p>For PMs watching their own orgs adopt AI, the case study illustrates a key transition: from "how do we use AI?" to "what still needs human oversight, and what can we fully hand off?" Snowflake's approach suggests you can achieve massive productivity gains not by chasing 100% automation, but by being ruthless about segregating high-judgment work from high-volume, low-variance work that scales to agents.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://creatoreconomy.so/p/inside-snowflakes-2500-engineer-ai-software-factory-vivek" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="teresa">
+  <div class="creator-header"><h2>Teresa Torres</h2><span class="date-badge">Nov 30</span></div>
+  <div class="creator-headline">Chapters 12 & 13: Managing Discovery Cycles & Showing Your Work</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>As part of her five-year anniversary reading guide for Continuous Discovery Habits, Torres zeros in on the mechanics of turning discovery into a rhythm: how to structure discovery cycles so they inform decisions, and how to surface that work so stakeholders and teams stay aligned on what you've learned.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Torres' reading guide for chapters 12 & 13 emphasizes that discovery isn't a one-time event—it's a cadence. Managing discovery cycles means setting a tempo that matches your team's shipping pace and stakeholder appetite for data, then creating rituals (review sessions, share-outs, decision gates) that ensure findings actually move the needle on roadmaps.</p><p>"Showing your work" is the often-overlooked second half: even brilliant discovery dies if nobody sees the reasoning behind your bets. Torres focuses on artifacts and communication patterns that make discovery visible and defensible. In an AI era where teams can iterate and hypothesize at much higher speed, this framework becomes even more critical—you need systematic ways to surface which of your 10x faster experiments actually moved the needle.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.producttalk.org/chs-12-13-managing-discovery-cycles-showing-your-work/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="swyx">
+  <div class="creator-header"><h2>Swyx</h2><span class="date-badge">Nov 30</span></div>
+  <div class="creator-headline">How Canva Competes in the AI Era: Models, Evals &amp; MCP</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Canva's head of AI Research unpacks two new models—Craft (planning and image generation) and Brush (design editing)—revealing how product companies are building proprietary AI, not just wrapping APIs. The focus on evals (measuring what matters to users) and integration standards (MCP) shows the PM angle: AI differentiation now comes from task-specific models + rigorous measurement of user outcomes.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Rather than competing on foundation model capability, Canva built Craft and Brush to solve specific, measurable problems in design workflows. This reflects a shift in AI product strategy: off-the-shelf models are table stakes; winning comes from purpose-built models that understand your domain deeply, plus evals that measure whether the model actually improves the user's end-to-end experience (not just benchmark scores).</p><p>The mention of MCP (Model Context Protocol) also signals a broader ecosystem trend: PMs should expect AI tools to become composable. This means your product strategy can't just be "add AI"—it needs to account for how your AI interacts with other AI and how customers will stitch multiple tools together. Craft and Brush work because they're narrowly scoped to design problems and deeply integrated into Canva's UX, not because they're the most capable models on paper.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://latent.space/p/canva/" target="_blank">Read →</a></div>
+</div>
+
+<div class="thought-provoker" id="thought-provokers">
+  <div class="creator-header"><h2>Rich Mironov</h2><span class="date-badge">Oct 26</span></div>
+  <div class="creator-headline">Worth your time regardless of when it was published</div>
+  <div class="tldr"><span class="tldr-label">Why it's worth your time</span>Mironov's core thesis—"If we build the wrong thing, it doesn't matter how fast we build it"—is more relevant now than when he said it. As AI makes shipping 10x faster, the PM role shifts from unblocking speed to ruthlessly filtering which experiments and features actually matter. Speed without direction is waste at scale.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>In a rapid-fire podcast discussion, Mironov cuts through the AI hype and returns to first principles: the ability to ship in hours or days doesn't create customer value if you're shipping the wrong bets. This reframes the entire PM value proposition in an AI-native world. It's no longer about trade-offs between speed and quality; it's about trade-offs between quantity and quality of learning.</p><p>The implication for teams is stark: hire and empower PMs who are ruthless about validation, not just roadmap management. The constraint moved from engineering capacity to judgment and taste. Mironov's point is evergreen because it surfaces the structural challenge every organization will face—and most will fail at—as AI speeds collapse the time between hypothesis and ship.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.mironov.com/costa/" target="_blank">Read →</a></div>
+</div>
+  </div>
+
+  <div class="footer">
+    Updates every Monday &amp; Thursday &nbsp;·&nbsp; Tracking 20 PM &amp; AI thought leaders
+  </div>
+
+</body>
+</html>
