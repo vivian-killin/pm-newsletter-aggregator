@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivian's PM Skills Digest — Friday, December 04, 2026</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Karla', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fdf2f7;
+      color: #3b2340;
+      line-height: 1.7;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #fffbfd, #fdf2f7);
+      border-bottom: 1px solid #f3d9e7;
+      padding: 2.6rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; }
+    .header .tagline { font-size: 0.95rem; font-style: italic; color: #8a6b7d; margin-top: 0.35rem; }
+    .header .updated {
+      display: inline-block; margin-top: 0.9rem;
+      font-size: 0.8rem; font-weight: 600;
+      background: #ffeef6; color: #c2437f;
+      padding: 0.35rem 1rem; border-radius: 999px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+
+    /* ── Quiet week banner ── */
+    .quiet-banner {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #fffaf0; border: 1px solid #f0e0bd; border-radius: 16px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+      font-size: 0.9rem; color: #7a5f14; line-height: 1.6;
+    }
+    .quiet-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── Digest meta line ── */
+    .digest-meta { font-size: 0.82rem; color: #a68a99; text-align: center; margin-bottom: 1rem; }
+
+    /* ── Jump nav ── */
+    .digest-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .digest-nav a {
+      display: inline-block; padding: 7px 15px;
+      font-size: 0.79rem; font-weight: 600; color: #8a5f7a;
+      background: #fffbfd; border: 1px solid #f0d3e3;
+      border-radius: 999px; text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .digest-nav a:hover { background: #e0559a; color: #fff; border-color: #e0559a; }
+    .digest-nav a.tp-nav { background: #f6f0ff; border-color: #ddd0f5; color: #7a5fbd; }
+    .digest-nav a.tp-nav:hover { background: #7a5fbd; color: #fff; border-color: #7a5fbd; }
+
+    /* ── Creator + thought-provoker cards ── */
+    .creator, .thought-provoker {
+      background: #fffdfb; border: 1px solid #f3d9e7;
+      border-radius: 18px; padding: 1.4rem 1.5rem; margin-bottom: 0.9rem;
+      box-shadow: 0 8px 22px rgba(224, 85, 154, 0.07);
+    }
+    .thought-provoker { background: #fffaf0; border-color: #f0e0bd; box-shadow: none; }
+
+    .creator-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 0.2rem;
+    }
+    .creator-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+    .thought-provoker .creator-header h2 { color: #4a3a1a; }
+    .date-badge {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 600;
+      color: #c2437f; background: #ffeef6;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .thought-provoker .date-badge { color: #a07800; background: #fdf0d3; }
+    .badge-hot {
+      display: inline-block; background: #e0559a; color: #fff;
+      font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .creator-headline { font-size: 0.86rem; color: #9a7a8b; font-style: italic; margin-bottom: 0.85rem; }
+    .thought-provoker .creator-headline { color: #9a875f; }
+
+    /* ── TL;DR block ── */
+    .tldr {
+      background: #f7f2ff; border-left: 4px solid #9a86d6;
+      border-radius: 0 12px 12px 0; padding: 0.75rem 0.95rem;
+      font-size: 0.86rem; color: #3b2340; line-height: 1.68;
+      margin-bottom: 0.7rem;
+    }
+    .tldr-label {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #7a5fbd; display: block; margin-bottom: 5px;
+    }
+    .thought-provoker .tldr { background: #fffdf6; border-color: #d9b154; }
+    .thought-provoker .tldr-label { color: #a07800; }
+
+    /* ── Collapsible body ── */
+    details { margin-top: 4px; }
+    summary {
+      cursor: pointer; font-size: 0.79rem; font-weight: 700; color: #e0559a;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+      user-select: none; padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '↓ '; }
+    details[open] summary::before { content: '↑ '; }
+    details[open] summary { margin-bottom: 0.7rem; }
+    .thought-provoker summary { color: #a07800; }
+
+    .detail-body p { font-size: 0.875rem; color: #5c4a55; line-height: 1.75; margin-bottom: 0.7rem; }
+    .detail-body ul, .detail-body ol { font-size: 0.875rem; color: #5c4a55; padding-left: 1.2rem; margin-bottom: 0.7rem; }
+    .detail-body li { margin-bottom: 0.4rem; }
+    .detail-body blockquote {
+      border-left: 3px solid #f0d3e3; padding: 0.3rem 0.9rem;
+      color: #8a6b7d; font-style: italic; font-size: 0.86rem; margin: 0.5rem 0;
+    }
+
+    .creator-links { margin-top: 0.9rem; }
+    .creator-links a {
+      display: inline-block; background: #e0559a; color: #fff;
+      text-decoration: none; font-size: 0.79rem; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px;
+    }
+    .creator-links a:hover { background: #c2437f; }
+    .thought-provoker .creator-links a { background: #a07800; }
+    .thought-provoker .creator-links a:hover { background: #856300; }
+    .creator-links span { color: #e8cbdb; margin: 0 6px; }
+
+    /* ── Top pick ── */
+    .top-pick {
+      background: linear-gradient(135deg, #ffc2dd, #d9c8f5 55%, #bcd8f8);
+      border: none; border-radius: 20px;
+      padding: 1.5rem 1.6rem; margin-bottom: 1.25rem;
+      color: #3b2340;
+    }
+    .top-pick-label {
+      font-family: 'Playfair Display', serif; font-size: 0.88rem; font-style: italic;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .top-pick-content { font-size: 0.98rem; line-height: 1.68; }
+
+    /* ── No updates fallback ── */
+    .no-updates { text-align: center; padding: 3rem 1rem; font-size: 0.9rem; color: #bfa3b3; }
+
+    .footer {
+      text-align: center; padding: 1.6rem;
+      font-size: 0.8rem; color: #bfa3b3; border-top: 1px solid #f3d9e7;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 1.6rem 1rem 1.3rem; }
+      .header h1 { font-size: 1.35rem; }
+      .container { padding: 1rem 0.9rem 2.5rem; }
+      .creator, .thought-provoker, .top-pick { padding: 1.05rem 1.05rem; border-radius: 16px; }
+      .creator-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .creator-header h2 { font-size: 1.2rem; }
+      .digest-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+      .digest-nav a { flex-shrink: 0; padding: 10px 15px; }
+      .creator-links a { display: block; text-align: center; padding: 13px 18px; }
+      summary { padding: 9px 0; font-size: 0.85rem; }
+      .quiet-banner { font-size: 0.87rem; padding: 0.9rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Vivian's PM Skills Digest</h1>
+    <div class="tagline">What the best PM &amp; AI thinkers are saying</div>
+    <div class="updated">Updated Friday, December 04, 2026</div>
+  </div>
+
+  <div class="container">
+    <div class="top-pick">
+  <div class="top-pick-label">🔥 Top pick this issue</div>
+  <div class="top-pick-content">Aakash Gupta brings you inside Hims & Hers' playbook for running evals on AI agents in a regulated healthcare setting, where the stakes are real patient conversations. Dheerja Kaur, their CPO, breaks down how they built an LLM judge to safely let AI resolve 80% of patient interactions—a concrete model for shipping AI products in high-consequence domains.</div>
+</div>
+
+<div class="digest-meta">20 thought leaders tracked &nbsp;·&nbsp; 4 had updates this issue</div>
+
+<nav class="digest-nav">
+  <a href="#aakash">Aakash Gupta</a>
+  <a href="#peter">Peter Yang</a>
+  <a href="#swyx">Swyx</a>
+  <a href="#teresa">Teresa Torres</a>
+  <a href="#thought-provokers" class="tp-nav">📚 Thought Provokers</a>
+</nav>
+
+<div class="creator" id="aakash">
+  <div class="creator-header"><h2>Aakash Gupta</h2><span class="date-badge">Dec 2</span></div>
+  <div class="creator-headline">How Hims & Hers uses evals to let AI talk to patients with doctors in the loop.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Evals are now a core PM skill, and in regulated products like healthcare, they determine what your AI agent can safely do. Build your LLM judge to verify safety constraints, then let automation handle the high-volume, low-risk interactions—Hims resolved 80% of patient chats this way without human review.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Hims & Hers built an AI agent that sits in a chat with patients and doctors, using an LLM-based judge to evaluate whether the agent's responses meet safety thresholds before they reach users. This approach lets them ship AI at scale in a domain where wrong answers have serious consequences.</p><p>The evals framework has three layers: defining what "safe" means for each conversation type, building a judge LLM that scores responses against those criteria, and routing low-confidence outputs to human review. The payoff is that the AI resolves the majority of routine patient questions, freeing doctors to focus on complex cases and medical decisions.</p><p>Kaur also covers what she looks for when hiring AI PMs: people who understand that evals are not a one-time gate, but an ongoing feedback loop embedded in production. The best candidates have shipped something with an LLM and learned how quality degrades in ways you can't predict from benchmarks.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.news.aakashg.com/p/ai-pm-llm-judge" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="peter">
+  <div class="creator-header"><h2>Peter Yang</h2><span class="date-badge">Dec 3</span></div>
+  <div class="creator-headline">What people will still read themselves, and what they'll hand to their agents.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>AI agents will fragment the newsletter medium: humans will stay for voice and opinion, but agents will consume commodity content, summaries, and notifications. If you're building a newsletter or content product, ask whether your value prop is human-readable or machine-readable—the answer changes everything about format, cadence, and monetization.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Yang argues that newsletters aren't dying—they're splitting into two products. Readers will keep subscribing to writers with distinct voice and perspective (Lenny, Mollick, Doshi). But newsletters used for discovery, research, or staying on top of a field will be redirected to AI agents, which will read them, summarize them, and surface only the signal.</p><p>This shift changes what creators and founders should optimize for. If you're writing for humans, differentiation comes from taste, storytelling, and personality. If you're writing for agents, it's about structure, semantic clarity, and whether your insight survives a 50-word summary. Most newsletters today try to do both, which means they excel at neither.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://creatoreconomy.so/p/are-newsletters-dead-or-just-not" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="swyx">
+  <div class="creator-header"><h2>Swyx</h2><span class="date-badge">Dec 4</span></div>
+  <div class="creator-headline">Deep dive on Grok Bot 1.0, Gemini 4's engineering capabilities, and whether LLMs get the scientific method before biology.</div>
+  <div class="tldr"><span class="tldr-label">TL;PR Takeaway</span>Three interviews in one week show where the frontier is: agents that learn from team knowledge bases without manual onboarding (Grok Bot), models that do real engineering work by learning to reason about systems (Gemini 4), and AI that might solve the meta-problem of "which experiment to run next" before it understands the domain itself (Octant's thesis). Each surfaces a different PM angle on what AI agents are ready to do.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>The Grok Bot episode with Lauren Tan and Matt Palmer (Cursor) focuses on a practical use case: an agent that onboards new team members by reading internal docs, codebase, and Slack history, then answers questions without escalation. Palmer's "no Slack your manager" challenge shows how much cognitive load can shift to the agent if you give it the right context.</p><p>Melvin Johnson and Omar Sanseviero from Google DeepMind discuss how Gemini 4 learns to do engineering work—not by having engineering knowledge baked in, but by learning to reason about system behavior, tradeoffs, and debugging. This is a different capability than what earlier models offered.</p><p>Sri Kosuri's thesis at Octant is provocative: LLMs might learn to design good experiments (the meta-process) before they understand what happens inside the system being studied. That could unlock a new category of research tools, even if the models are still "black boxes" to domain experts.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="teresa">
+  <div class="creator-header"><h2>Teresa Torres</h2><span class="date-badge">Dec 1</span></div>
+  <div class="creator-headline">What leaders owe their teams when everything is changing at once.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>When your roadmap, tech stack, and competitive landscape are all shifting simultaneously, the one leadership lever that works is clarity—not false certainty, but clear reasoning about what you're deciding and why. This is especially urgent in AI-era product orgs where changes cascade faster than usual.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Torres and Petra Wille recorded this episode at the tail end of annual planning season, comparing notes on what they observed in teams planning for 2027. The common thread: orgs caught between legacy product strategy and AI-driven opportunity are paralyzed without clear direction from leadership.</p><p>The antidote isn't a perfect roadmap. It's transparency about what you're uncertain about, what constraints you're working within, and how the team can feed back into the decision. Teams can tolerate ambiguity if they understand the reasoning—and they'll propose better solutions if they know what problem you're actually trying to solve.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/" target="_blank">Read →</a></div>
+</div>
+
+<div class="thought-provoker" id="thought-provokers">
+  <div class="creator-header"><h2>Wes Kao</h2><span class="date-badge">Jun 24</span></div>
+  <div class="creator-headline">Worth your time regardless of when it was published</div>
+  <div class="tldr"><span class="tldr-label">Why it's worth your time</span>In an AI-augmented workplace, your ability to inspire a team through clarity and presence becomes rarer and more valuable. Kao cuts through the cliché and shows what "inspiring" actually means for a knowledge worker leading through uncertainty.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Kao argues that inspiration in tech is not about rallying troops before battle—it's about creating conditions where people believe the work matters and their contribution will compound. In a year where AI is rewriting job descriptions, this matters more than usual. Teams stuck in projects that feel obsolete in 6 months need to know why you're asking them to show up.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://newsletter.weskao.com/p/what-being-inspiring-actually-means" target="_blank">Read →</a></div>
+</div>
+  </div>
+
+  <div class="footer">
+    Updates every Monday &amp; Thursday &nbsp;·&nbsp; Tracking 20 PM &amp; AI thought leaders
+  </div>
+
+</body>
+</html>
