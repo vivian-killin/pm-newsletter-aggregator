@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivian's PM Skills Digest — Tuesday, December 15, 2026</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Karla', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fdf2f7;
+      color: #3b2340;
+      line-height: 1.7;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #fffbfd, #fdf2f7);
+      border-bottom: 1px solid #f3d9e7;
+      padding: 2.6rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; }
+    .header .tagline { font-size: 0.95rem; font-style: italic; color: #8a6b7d; margin-top: 0.35rem; }
+    .header .updated {
+      display: inline-block; margin-top: 0.9rem;
+      font-size: 0.8rem; font-weight: 600;
+      background: #ffeef6; color: #c2437f;
+      padding: 0.35rem 1rem; border-radius: 999px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+
+    /* ── Quiet week banner ── */
+    .quiet-banner {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #fffaf0; border: 1px solid #f0e0bd; border-radius: 16px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+      font-size: 0.9rem; color: #7a5f14; line-height: 1.6;
+    }
+    .quiet-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── Digest meta line ── */
+    .digest-meta { font-size: 0.82rem; color: #a68a99; text-align: center; margin-bottom: 1rem; }
+
+    /* ── Jump nav ── */
+    .digest-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .digest-nav a {
+      display: inline-block; padding: 7px 15px;
+      font-size: 0.79rem; font-weight: 600; color: #8a5f7a;
+      background: #fffbfd; border: 1px solid #f0d3e3;
+      border-radius: 999px; text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .digest-nav a:hover { background: #e0559a; color: #fff; border-color: #e0559a; }
+    .digest-nav a.tp-nav { background: #f6f0ff; border-color: #ddd0f5; color: #7a5fbd; }
+    .digest-nav a.tp-nav:hover { background: #7a5fbd; color: #fff; border-color: #7a5fbd; }
+
+    /* ── Creator + thought-provoker cards ── */
+    .creator, .thought-provoker {
+      background: #fffdfb; border: 1px solid #f3d9e7;
+      border-radius: 18px; padding: 1.4rem 1.5rem; margin-bottom: 0.9rem;
+      box-shadow: 0 8px 22px rgba(224, 85, 154, 0.07);
+    }
+    .thought-provoker { background: #fffaf0; border-color: #f0e0bd; box-shadow: none; }
+
+    .creator-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 0.2rem;
+    }
+    .creator-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+    .thought-provoker .creator-header h2 { color: #4a3a1a; }
+    .date-badge {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 600;
+      color: #c2437f; background: #ffeef6;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .thought-provoker .date-badge { color: #a07800; background: #fdf0d3; }
+    .badge-hot {
+      display: inline-block; background: #e0559a; color: #fff;
+      font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .creator-headline { font-size: 0.86rem; color: #9a7a8b; font-style: italic; margin-bottom: 0.85rem; }
+    .thought-provoker .creator-headline { color: #9a875f; }
+
+    /* ── TL;DR block ── */
+    .tldr {
+      background: #f7f2ff; border-left: 4px solid #9a86d6;
+      border-radius: 0 12px 12px 0; padding: 0.75rem 0.95rem;
+      font-size: 0.86rem; color: #3b2340; line-height: 1.68;
+      margin-bottom: 0.7rem;
+    }
+    .tldr-label {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #7a5fbd; display: block; margin-bottom: 5px;
+    }
+    .thought-provoker .tldr { background: #fffdf6; border-color: #d9b154; }
+    .thought-provoker .tldr-label { color: #a07800; }
+
+    /* ── Collapsible body ── */
+    details { margin-top: 4px; }
+    summary {
+      cursor: pointer; font-size: 0.79rem; font-weight: 700; color: #e0559a;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+      user-select: none; padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '↓ '; }
+    details[open] summary::before { content: '↑ '; }
+    details[open] summary { margin-bottom: 0.7rem; }
+    .thought-provoker summary { color: #a07800; }
+
+    .detail-body p { font-size: 0.875rem; color: #5c4a55; line-height: 1.75; margin-bottom: 0.7rem; }
+    .detail-body ul, .detail-body ol { font-size: 0.875rem; color: #5c4a55; padding-left: 1.2rem; margin-bottom: 0.7rem; }
+    .detail-body li { margin-bottom: 0.4rem; }
+    .detail-body blockquote {
+      border-left: 3px solid #f0d3e3; padding: 0.3rem 0.9rem;
+      color: #8a6b7d; font-style: italic; font-size: 0.86rem; margin: 0.5rem 0;
+    }
+
+    .creator-links { margin-top: 0.9rem; }
+    .creator-links a {
+      display: inline-block; background: #e0559a; color: #fff;
+      text-decoration: none; font-size: 0.79rem; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px;
+    }
+    .creator-links a:hover { background: #c2437f; }
+    .thought-provoker .creator-links a { background: #a07800; }
+    .thought-provoker .creator-links a:hover { background: #856300; }
+    .creator-links span { color: #e8cbdb; margin: 0 6px; }
+
+    /* ── Top pick ── */
+    .top-pick {
+      background: linear-gradient(135deg, #ffc2dd, #d9c8f5 55%, #bcd8f8);
+      border: none; border-radius: 20px;
+      padding: 1.5rem 1.6rem; margin-bottom: 1.25rem;
+      color: #3b2340;
+    }
+    .top-pick-label {
+      font-family: 'Playfair Display', serif; font-size: 0.88rem; font-style: italic;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .top-pick-content { font-size: 0.98rem; line-height: 1.68; }
+
+    /* ── No updates fallback ── */
+    .no-updates { text-align: center; padding: 3rem 1rem; font-size: 0.9rem; color: #bfa3b3; }
+
+    .footer {
+      text-align: center; padding: 1.6rem;
+      font-size: 0.8rem; color: #bfa3b3; border-top: 1px solid #f3d9e7;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 1.6rem 1rem 1.3rem; }
+      .header h1 { font-size: 1.35rem; }
+      .container { padding: 1rem 0.9rem 2.5rem; }
+      .creator, .thought-provoker, .top-pick { padding: 1.05rem 1.05rem; border-radius: 16px; }
+      .creator-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .creator-header h2 { font-size: 1.2rem; }
+      .digest-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+      .digest-nav a { flex-shrink: 0; padding: 10px 15px; }
+      .creator-links a { display: block; text-align: center; padding: 13px 18px; }
+      summary { padding: 9px 0; font-size: 0.85rem; }
+      .quiet-banner { font-size: 0.87rem; padding: 0.9rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Vivian's PM Skills Digest</h1>
+    <div class="tagline">What the best PM &amp; AI thinkers are saying</div>
+    <div class="updated">Updated Tuesday, December 15, 2026</div>
+  </div>
+
+  <div class="container">
+    <div class="top-pick">
+  <div class="top-pick-label">🔥 Top pick this issue</div>
+  <div class="top-pick-content">Lenny Rachitsky's interview with Melvin Johnson (Head of Post-Training at Google DeepMind) reveals how Google recovered from being written off in the AI race by focusing on specific behavior goals and recursive self-improvement. For PMs building AI products, Johnson's explanation of how to teach AI better design and taste—not just capability—is the most practical framework this week for thinking beyond raw model performance.</div>
+</div>
+
+<div class="digest-meta">20 thought leaders tracked &nbsp;·&nbsp; 5 had updates this issue</div>
+
+<nav class="digest-nav">
+  <a href="#lenny">Lenny Rachitsky</a>
+  <a href="#teresa">Teresa Torres</a>
+  <a href="#rich">Rich Mironov</a>
+  <a href="#peter">Peter Yang</a>
+  <a href="#swyx">Swyx</a>
+  <a href="#thought-provokers" class="tp-nav">📚 Thought Provokers</a>
+</nav>
+
+<div class="creator" id="lenny">
+  <div class="creator-header"><h2>Lenny Rachitsky</h2><span class="date-badge">Dec 15</span></div>
+  <div class="creator-headline">Inside DeepMind's non-stop push to win the frontier</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Post-training—the phase after model training where you shape behavior, taste, and judgment—is now as important as the base model itself. PMs should stop obsessing over raw capability benchmarks and instead focus on how to define and measure the specific behaviors and design sensibilities their users actually want from an AI product.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Melvin Johnson oversees post-training for Gemini at Google DeepMind and explains how the team recovered credibility after being counted out months ago. The key insight: Gemini Neon's success came not from inventing new architecture, but from ruthless focus on what the model should be like to use. Johnson watches every minute of his harshest YouTube critics to understand what behaviors users dislike, then bakes those signals into post-training.</p><p>Johnson describes how Google is working with internal designers to teach AI better design intuition—moving beyond "follow the prompt" to "understand design principles." He frames this as a recursive self-improvement problem: each generation of feedback shapes the next generation of behavior. For product teams, this means post-training is where your PM hypothesis becomes reality. You can't just ship a capable model; you have to decide what good taste looks like and encode it.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="teresa">
+  <div class="creator-header"><h2>Teresa Torres</h2><span class="date-badge">Dec 15</span></div>
+  <div class="creator-headline">2026 Retro: AI Experiments</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Every single response from Torres's readers about what they want to learn in 2027 was AI-related. Rather than theorize, she and Petra Wille open their own lab notebooks and share what they've experimented with. For PMs, this is a signal to shift from debate to hands-on discovery—test AI tools in your own workflow and document what actually works.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Torres conducted a lightweight poll asking her PM audience what they're most excited to learn in 2027. The unanimity was striking: AI, AI, AI. No exceptions. Rather than write another think piece, she decided the most useful thing would be to share actual experiments she and her co-host Petra have run—their failures, wins, and the specific tools and prompts that changed their work.</p><p>This episode is framed as a year-end retrospective on what they've learned from hands-on AI use, not theory. For product teams, the takeaway is clear: stop waiting for a perfect AI strategy and start experimenting in your own discovery and planning workflows. Document what works. That becomes your competitive advantage.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.producttalk.org/2026-retro-ai-experiments-all-things-product-podcast-with-teresa-torres-petra-wille/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="rich">
+  <div class="creator-header"><h2>Rich Mironov</h2><span class="date-badge">Dec 11</span></div>
+  <div class="creator-headline">Two Money Story FAQs</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>When PMs ask if money stories empower them to set priorities and approve budgets, Mironov's answer is: they're not meant to. Money stories are a tool for alignment and translation between business stakeholders and product teams—not a replacement for executive decision-making. Use them to frame the problem, not to claim authority you don't have.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Mironov received recurring questions after his ProductTank Porto talk on Money Stories, particularly from PMs who wanted to know if this framework gives them more authority over roadmap decisions and budget approval. His answer is pragmatic: money stories don't empower PMs to override executives or set final priorities. That's not what they're for.</p><p>Instead, money stories translate business language into product language and vice versa. They help executives understand why a feature matters for revenue or retention, and they help PMs understand what financial levers executives actually care about. The framework works best when used as a bridge, not as a power grab. For teams struggling with unclear priorities, Mironov suggests using money stories to surface hidden assumptions, not to claim ownership of budget decisions you don't legally have.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.mironov.com/money-faqs/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="peter">
+  <div class="creator-header"><h2>Peter Yang</h2><span class="date-badge">Dec 13</span></div>
+  <div class="creator-headline">Why Software Factories Miss the Point</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Karri Saarinen (Linear CEO) argues that the obsession with PR velocity and "software factories" (1,000+ PRs shipped per week) is a vanity metric that obscures real customer value. For PMs, the lesson is brutal: measure the outcome users actually experience, not the internal throughput your team generates.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Saarinen calls out the AI-era tendency to celebrate shipping speed as a proxy for progress. Tools like Claude can generate hundreds of pull requests, and teams can deploy thousands of changes per week. But Linear's own experience shows that shipping volume and customer satisfaction are poorly correlated. Many of those PRs fix problems introduced by earlier PRs, or ship features no one asked for.</p><p>The core PM insight: software factories optimize for the wrong metric. If your goal is to delight users and grow revenue, you need to measure whether each shipped change moves those needles. High velocity can mask sloppy product thinking. Saarinen suggests that in an age of AI-assisted coding, the competitive advantage goes to teams that think clearly about what to build—not teams that build the fastest.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://creatoreconomy.so/p/linears-ceo-on-why-software-factories-miss-the-point-karri-saarinen" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="swyx">
+  <div class="creator-header"><h2>Swyx</h2><span class="date-badge">Dec 10</span></div>
+  <div class="creator-headline">Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>When building agentic products that make tool calls, security (blocking hijacked calls) and usability (not blocking legitimate ones) are in tension. Swyx's tests show Gemini performs best, but the tradeoff between false positives and false negatives varies by model—your choice of model affects your security posture. PMs need to understand this tradeoff when designing agent safety.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Swyx ran comparative tests on Gemini, Jev, and Clef to measure how well each model's decision layer blocks hijacked tool calls (security win) without blocking legitimate ones (usability cost). This is a core problem for agentic products: if your agent can call APIs or execute commands, adversaries will try to trick it. The question is which model gives you the best tradeoff.</p><p>Results: Gemini led in both blocking hijacks and allowing legit calls, while Jev was leaky (high false negatives) and Clef cost double the tokens. For PMs shipping agents with tool use, this is a practical guide to model selection when security is on the line. You can't just pick the cheapest or fastest model; you need to test your specific use case and understand where each model fails.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://latent.space/p/decision-models-security/" target="_blank">Read →</a></div>
+</div>
+
+<div class="thought-provoker" id="thought-provokers">
+  <div class="creator-header"><h2>Wes Kao</h2><span class="date-badge">Jul 8</span></div>
+  <div class="creator-headline">Worth your time regardless of when it was published</div>
+  <div class="tldr"><span class="tldr-label">Why it's worth your time</span>Kao's advice on the STAR method and backstory scope creep is evergreen PM communication wisdom. As you pitch features, roadmaps, or hiring decisions, the same principle applies: lead with impact, skip the unnecessary context, and let listeners infer competence from results, not narrative.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Kao's core insight is that candidates (and by extension, any communicator) often sabotage themselves by over-explaining. The STAR method (Situation, Task, Action, Result) is sound, but most people bloat the S and T, burying the A and R. Listeners tune out or lose confidence in you before you reach the payoff. The fix: compress your setup, lead with the action you took and the result you got, and trust the audience to fill in context if they need it.</p><p>For PMs, this translates directly: stop leading roadmap reviews with six months of historical context. Stop justifying why you chose to focus on retention before showing the lift. Lead with the problem you solved and the metric that moved. Backstory has a place, but it should never overshadow the story.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://newsletter.weskao.com/p/in-job-interviews-keep-your-backstory" target="_blank">Read →</a></div>
+</div>
+  </div>
+
+  <div class="footer">
+    Updates every Monday &amp; Thursday &nbsp;·&nbsp; Tracking 20 PM &amp; AI thought leaders
+  </div>
+
+</body>
+</html>
