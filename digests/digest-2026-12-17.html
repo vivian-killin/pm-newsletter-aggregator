@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivian's PM Skills Digest — Thursday, December 17, 2026</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Karla', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fdf2f7;
+      color: #3b2340;
+      line-height: 1.7;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #fffbfd, #fdf2f7);
+      border-bottom: 1px solid #f3d9e7;
+      padding: 2.6rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; }
+    .header .tagline { font-size: 0.95rem; font-style: italic; color: #8a6b7d; margin-top: 0.35rem; }
+    .header .updated {
+      display: inline-block; margin-top: 0.9rem;
+      font-size: 0.8rem; font-weight: 600;
+      background: #ffeef6; color: #c2437f;
+      padding: 0.35rem 1rem; border-radius: 999px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+
+    /* ── Quiet week banner ── */
+    .quiet-banner {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #fffaf0; border: 1px solid #f0e0bd; border-radius: 16px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+      font-size: 0.9rem; color: #7a5f14; line-height: 1.6;
+    }
+    .quiet-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── Digest meta line ── */
+    .digest-meta { font-size: 0.82rem; color: #a68a99; text-align: center; margin-bottom: 1rem; }
+
+    /* ── Jump nav ── */
+    .digest-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .digest-nav a {
+      display: inline-block; padding: 7px 15px;
+      font-size: 0.79rem; font-weight: 600; color: #8a5f7a;
+      background: #fffbfd; border: 1px solid #f0d3e3;
+      border-radius: 999px; text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .digest-nav a:hover { background: #e0559a; color: #fff; border-color: #e0559a; }
+    .digest-nav a.tp-nav { background: #f6f0ff; border-color: #ddd0f5; color: #7a5fbd; }
+    .digest-nav a.tp-nav:hover { background: #7a5fbd; color: #fff; border-color: #7a5fbd; }
+
+    /* ── Creator + thought-provoker cards ── */
+    .creator, .thought-provoker {
+      background: #fffdfb; border: 1px solid #f3d9e7;
+      border-radius: 18px; padding: 1.4rem 1.5rem; margin-bottom: 0.9rem;
+      box-shadow: 0 8px 22px rgba(224, 85, 154, 0.07);
+    }
+    .thought-provoker { background: #fffaf0; border-color: #f0e0bd; box-shadow: none; }
+
+    .creator-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 0.2rem;
+    }
+    .creator-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+    .thought-provoker .creator-header h2 { color: #4a3a1a; }
+    .date-badge {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 600;
+      color: #c2437f; background: #ffeef6;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .thought-provoker .date-badge { color: #a07800; background: #fdf0d3; }
+    .badge-hot {
+      display: inline-block; background: #e0559a; color: #fff;
+      font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .creator-headline { font-size: 0.86rem; color: #9a7a8b; font-style: italic; margin-bottom: 0.85rem; }
+    .thought-provoker .creator-headline { color: #9a875f; }
+
+    /* ── TL;DR block ── */
+    .tldr {
+      background: #f7f2ff; border-left: 4px solid #9a86d6;
+      border-radius: 0 12px 12px 0; padding: 0.75rem 0.95rem;
+      font-size: 0.86rem; color: #3b2340; line-height: 1.68;
+      margin-bottom: 0.7rem;
+    }
+    .tldr-label {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #7a5fbd; display: block; margin-bottom: 5px;
+    }
+    .thought-provoker .tldr { background: #fffdf6; border-color: #d9b154; }
+    .thought-provoker .tldr-label { color: #a07800; }
+
+    /* ── Collapsible body ── */
+    details { margin-top: 4px; }
+    summary {
+      cursor: pointer; font-size: 0.79rem; font-weight: 700; color: #e0559a;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+      user-select: none; padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '↓ '; }
+    details[open] summary::before { content: '↑ '; }
+    details[open] summary { margin-bottom: 0.7rem; }
+    .thought-provoker summary { color: #a07800; }
+
+    .detail-body p { font-size: 0.875rem; color: #5c4a55; line-height: 1.75; margin-bottom: 0.7rem; }
+    .detail-body ul, .detail-body ol { font-size: 0.875rem; color: #5c4a55; padding-left: 1.2rem; margin-bottom: 0.7rem; }
+    .detail-body li { margin-bottom: 0.4rem; }
+    .detail-body blockquote {
+      border-left: 3px solid #f0d3e3; padding: 0.3rem 0.9rem;
+      color: #8a6b7d; font-style: italic; font-size: 0.86rem; margin: 0.5rem 0;
+    }
+
+    .creator-links { margin-top: 0.9rem; }
+    .creator-links a {
+      display: inline-block; background: #e0559a; color: #fff;
+      text-decoration: none; font-size: 0.79rem; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px;
+    }
+    .creator-links a:hover { background: #c2437f; }
+    .thought-provoker .creator-links a { background: #a07800; }
+    .thought-provoker .creator-links a:hover { background: #856300; }
+    .creator-links span { color: #e8cbdb; margin: 0 6px; }
+
+    /* ── Top pick ── */
+    .top-pick {
+      background: linear-gradient(135deg, #ffc2dd, #d9c8f5 55%, #bcd8f8);
+      border: none; border-radius: 20px;
+      padding: 1.5rem 1.6rem; margin-bottom: 1.25rem;
+      color: #3b2340;
+    }
+    .top-pick-label {
+      font-family: 'Playfair Display', serif; font-size: 0.88rem; font-style: italic;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .top-pick-content { font-size: 0.98rem; line-height: 1.68; }
+
+    /* ── No updates fallback ── */
+    .no-updates { text-align: center; padding: 3rem 1rem; font-size: 0.9rem; color: #bfa3b3; }
+
+    .footer {
+      text-align: center; padding: 1.6rem;
+      font-size: 0.8rem; color: #bfa3b3; border-top: 1px solid #f3d9e7;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 1.6rem 1rem 1.3rem; }
+      .header h1 { font-size: 1.35rem; }
+      .container { padding: 1rem 0.9rem 2.5rem; }
+      .creator, .thought-provoker, .top-pick { padding: 1.05rem 1.05rem; border-radius: 16px; }
+      .creator-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .creator-header h2 { font-size: 1.2rem; }
+      .digest-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+      .digest-nav a { flex-shrink: 0; padding: 10px 15px; }
+      .creator-links a { display: block; text-align: center; padding: 13px 18px; }
+      summary { padding: 9px 0; font-size: 0.85rem; }
+      .quiet-banner { font-size: 0.87rem; padding: 0.9rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Vivian's PM Skills Digest</h1>
+    <div class="tagline">What the best PM &amp; AI thinkers are saying</div>
+    <div class="updated">Updated Thursday, December 17, 2026</div>
+  </div>
+
+  <div class="container">
+    <div class="top-pick">
+  <div class="top-pick-label">🔥 Top pick this issue</div>
+  <div class="top-pick-content">Aakash Gupta breaks down the emerging role of the full-stack product builder—where PM, design, and engineering converge into a single practitioner. This is essential reading for PMs navigating the AI era, especially those building with Claude Code or similar tools and wondering how their role is fundamentally shifting.</div>
+</div>
+
+<div class="digest-meta">20 thought leaders tracked &nbsp;·&nbsp; 9 had updates this issue</div>
+
+<nav class="digest-nav">
+  <a href="#teresa">Teresa Torres</a>
+  <a href="#cutler">John Cutler</a>
+  <a href="#julie">Julie Zhuo</a>
+  <a href="#kristen">Kristen Berman</a>
+  <a href="#karo">Karo Zieminski</a>
+  <a href="#lenny">Lenny Rachitsky</a>
+  <a href="#aakash">Aakash Gupta</a>
+  <a href="#peter">Peter Yang</a>
+  <a href="#swyx">Swyx</a>
+  <a href="#thought-provokers" class="tp-nav">📚 Thought Provokers</a>
+</nav>
+
+<div class="creator" id="teresa">
+  <div class="creator-header"><h2>Teresa Torres</h2><span class="date-badge">December 16</span></div>
+  <div class="creator-headline">Product discovery can start from a solution, a need, or an outcome—here's how to know which approach fits your team.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Not all discovery journeys begin the same way. Torres argues that empowered teams can start discovery from any entry point—solution, need, or outcome—and that the entry point matters less than building the discovery habit itself. The key is knowing your team's constraints and removing friction to make discovery repeatable.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Torres addresses a common pain point: teams feel stuck because they're told what to build by stakeholders and don't feel empowered to shape the direction. Rather than impose a single discovery model, she shows three valid starting points: stakeholder-driven solutions, customer-identified needs, and outcome-focused discovery. Each path works if the team can learn from customers and iterate based on feedback.</p><p>She emphasizes that the discovery habit itself—not the template or framework—is what separates high-performing teams from those stuck in reactive mode. Torres also released a companion discussion guide to help teams apply these ideas to their own situations.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.producttalk.org/where-discovery-starts/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="cutler">
+  <div class="creator-header"><h2>John Cutler</h2><span class="date-badge">December 11–13</span></div>
+  <div class="creator-headline">Two new pieces on specificity and team alignment in product work.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Cutler surfaces the power of specificity as a cognitive superpower in product work, then explores how teams make sense of their differences. Both pieces argue that vagueness erodes alignment and execution, while concrete, specific language and practices help teams navigate conflict productively.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>In TBM 455, Cutler revisits Liron Shapira's research on specificity, showing how precise thinking unlocks faster iteration and better decisions. Vague briefs, roadmaps, and feedback loops waste cycles; specific, bounded definitions of problems and solutions move teams forward. This applies directly to AI-era product work, where model outputs can amplify vagueness if not grounded in concrete requirements.</p><p>TBM 456 pivots to team dynamics: as teams scale and become more diverse (especially across PM, design, and engineering), differences in thinking styles and priorities create friction. Cutler pairs this post with a community event to explore how teams can acknowledge and work through these differences without defaulting to process overhead. For AI-native teams building with agents and code, this alignment work is critical.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://cutlefish.substack.com/p/tbm-455-specificity" target="_blank">Read TBM 455 →</a></div>
+</div>
+
+<div class="creator" id="julie">
+  <div class="creator-header"><h2>Julie Zhuo</h2><span class="date-badge">December 16</span></div>
+  <div class="creator-headline">What agency means when agents are doing the work.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>As AI agents take on more day-to-day work, PMs need to rethink what agency means for users. Zhuo frames a "choice matrix" where users can opt into different levels of agent autonomy, control, and transparency. The product challenge: design experiences that preserve meaningful human agency rather than automating it away or creating the illusion of choice.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Zhuo invokes Viktor Frankl's ideas on agency and meaning: even in constrained circumstances, humans derive purpose from the choices available to them. In an agentic future, the product decision isn't binary (let the agent do it all, or don't use the agent). Instead, PMs should design an agentic product experience where users retain meaningful control, can understand why the agent did something, and feel like they're directing the work rather than delegating it blindly.</p><p>This reframes the agent-as-PM's-new-problem. Instead of "how do I make the agent faster," ask "how do I preserve the user's sense of agency and decision-making while leveraging the agent's speed?" It's a nuanced but crucial product lens for the next wave of AI products.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://joulee.medium.com/agency-in-the-age-of-agents-df49337b2d89" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="kristen">
+  <div class="creator-header"><h2>Kristen Berman</h2><span class="date-badge">December 17</span></div>
+  <div class="creator-headline">What Monarch, Credit Karma, and Klarna got right—and wrong—in fintech product psychology.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Berman reverse-engineers the behavioral psychology behind three fintech leaders, identifying the specific design patterns and mental models that move people to action. The takeaway for PMs: understand not just what users do, but why they do it—and design friction, feedback, and defaults to reinforce the behavior you're trying to shift.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Berman analyzes how Monarch simplifies budgeting by automating categorization (reducing cognitive load), how Credit Karma uses transparent credit scoring to shift mindset from fear to control, and how Klarna's "Pay in 4" taps into chunked spending patterns. Each product solved a different behavioral bottleneck: automation, transparency, and micro-commitment.</p><p>The PM lesson is structural: behavioral change requires more than a feature or education. It requires designing the entire experience—defaults, feedback loops, social proof, and cognitive anchors—to make the desired action feel natural. For AI-native PMs, this means thinking about how agents and automation can remove friction without removing the user's sense of control or understanding.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://kristenberman.substack.com/p/the-psychology-of-money-how-monarch" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="karo">
+  <div class="creator-header"><h2>Karo Zieminski</h2><span class="date-badge">December 11 & 15</span></div>
+  <div class="creator-headline">AI-first builders are no longer asking "can we build with AI?"—they're shipping with it.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Zieminski's Showcase 2026 analysis of 40+ AI projects from a 26,000-builder community reveals a cultural shift: AI is now a default building tool, not a novelty. For PMs, the implication is clear—your teams are already using AI agents and code generation in discovery, design, and shipping. The question is no longer adoption, but how to steer it, measure it, and use it strategically.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>The "SPICE" method Zieminski surfaces (Shipping, Process, Iteration, Community, Efficiency) reflects how AI-native builders structure work. The community is past the hype phase and focused on shipping real products faster. Zieminski also released a craft piece on About pages as storytelling tools, showing how even foundational content can be reimagined with AI prompts—shifting from generic templates to personalized narrative.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://karozieminski.substack.com/p/showcase-nobody-asks-build-with-ai-2026" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="lenny">
+  <div class="creator-header"><h2>Lenny Rachitsky</h2><span class="date-badge">December 13</span></div>
+  <div class="creator-headline">Jeff Patton on what AI isn't changing about great product work.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Patton pushes back on the narrative that AI transforms everything. His core claim: the fundamentals of great product teams—user empathy, outcome focus, and iterative learning—remain unchanged. AI just lets teams do dumb things faster. PMs who skip discovery, ignore user needs, or chase shiny features will ship mediocre AI products just as quickly as mediocre feature work.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Patton, author of User Story Mapping and a 20-year coaching veteran, critiques "dancing bearware"—impressive but pointless AI features. He calls out the "third-world product culture" where teams are told what to build instead of discovering customer problems. The antidote: relentless focus on outcomes, not outputs; empowering teams; and disciplined user research.</p><p>On process, Patton argues against over-reliance on the "As a user, I want..." template, advocating instead for problem-focused discovery. He also sets context on the Agile Manifesto's origins and why it was never meant to replace thinking. For AI-native PMs, this is a grounding reminder that tools amplify your approach—good discovery + AI = fast iteration; sloppy discovery + AI = fast waste.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.lennysnewsletter.com/p/product-management-theater-marty" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="aakash">
+  <div class="creator-header"><h2>Aakash Gupta</h2><span class="date-badge">December 12–16</span></div>
+  <div class="creator-headline">Three pieces on the emerging full-stack builder, the roadmap to become one, and the hidden cost of AI tools.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Gupta argues that PM, design, and engineering are merging into a single practitioner role—the product builder. PMs using Claude Code, Cursor, or similar tools are no longer purely strategists; they're shipping features themselves. His roadmap and hiring insights show that the job market is already moving in this direction. And critically: AI tools can silently inflate your costs if you don't baseline and monitor usage.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Gupta's keynote at Opsera's AI-SDLC Summit positions the product builder as a team OS—someone who operates at the intersection of product strategy, design thinking, and code generation. He provides case studies of who's hiring, what salaries look like, and what interviewers are asking. The 12-course roadmap spans discovery, wireframing, prototyping, and shipping—all within a single PM's toolkit.</p><p>On cost management, Gupta reveals that his $200/month Claude subscription could have cost $5,929 based on his actual usage patterns. He lays out six levers to cut AI bills: optimizing prompt design, caching context, using smaller models for routine tasks, batch processing, and monitoring token spend. For teams scaling AI-native workflows, this operational awareness is as critical as the strategic shift.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.news.aakashg.com/p/product-builder-keynote" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="peter">
+  <div class="creator-header"><h2>Peter Yang</h2><span class="date-badge">December 17</span></div>
+  <div class="creator-headline">How one creator got 9M+ views making games and films with AI—and the specific techniques behind it.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Kevin Ngo's post walks through the exact workflows and prompts he used to generate a 90s tower defense game, a Dark Souls-style game, and an animated short—each featured by Anthropic and OpenAI. For PMs building creative or media products, this is a rare inside look at how to structure AI prompts for consistent, high-quality output at scale.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Ngo shares the specifics: how he decomposed game logic into discrete prompts, how he iterated on art direction and character design, and how he managed versioning and coherence across multiple AI-generated assets. The post is rich with learnings on prompt structuring, context management, and feedback loops—all directly applicable to PMs shipping AI-first creative products.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://creatoreconomy.so/p/9m-views-making-ai-games-and-films-kevin-ngo" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="swyx">
+  <div class="creator-header"><h2>Swyx</h2><span class="date-badge">December 17</span></div>
+  <div class="creator-headline">Top 5 AI software development trends of 2026, plus deep dives on agent engineering and biological AI.</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Swyx's trend piece flags five defining shifts: dim factories (automation of ops), token-maxxing (cost optimization), rogue agents (unexpected agent behavior), the SaaSpocalypse (AI eating SaaS), and something else worth watching. For PMs, the rogue-agent trend is critical: as agents become more autonomous, failure modes become less predictable. LangChain's Harrison Chase and Julia Schottenstein explore this risk directly.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>
+  </div>
+
+  <div class="footer">
+    Updates every Monday &amp; Thursday &nbsp;·&nbsp; Tracking 20 PM &amp; AI thought leaders
+  </div>
+
+</body>
+</html>
