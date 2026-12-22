@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivian's PM Skills Digest — Monday, December 21, 2026</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Karla', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fdf2f7;
+      color: #3b2340;
+      line-height: 1.7;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #fffbfd, #fdf2f7);
+      border-bottom: 1px solid #f3d9e7;
+      padding: 2.6rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; }
+    .header .tagline { font-size: 0.95rem; font-style: italic; color: #8a6b7d; margin-top: 0.35rem; }
+    .header .updated {
+      display: inline-block; margin-top: 0.9rem;
+      font-size: 0.8rem; font-weight: 600;
+      background: #ffeef6; color: #c2437f;
+      padding: 0.35rem 1rem; border-radius: 999px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+
+    /* ── Quiet week banner ── */
+    .quiet-banner {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #fffaf0; border: 1px solid #f0e0bd; border-radius: 16px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+      font-size: 0.9rem; color: #7a5f14; line-height: 1.6;
+    }
+    .quiet-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* ── Digest meta line ── */
+    .digest-meta { font-size: 0.82rem; color: #a68a99; text-align: center; margin-bottom: 1rem; }
+
+    /* ── Jump nav ── */
+    .digest-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .digest-nav a {
+      display: inline-block; padding: 7px 15px;
+      font-size: 0.79rem; font-weight: 600; color: #8a5f7a;
+      background: #fffbfd; border: 1px solid #f0d3e3;
+      border-radius: 999px; text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .digest-nav a:hover { background: #e0559a; color: #fff; border-color: #e0559a; }
+    .digest-nav a.tp-nav { background: #f6f0ff; border-color: #ddd0f5; color: #7a5fbd; }
+    .digest-nav a.tp-nav:hover { background: #7a5fbd; color: #fff; border-color: #7a5fbd; }
+
+    /* ── Creator + thought-provoker cards ── */
+    .creator, .thought-provoker {
+      background: #fffdfb; border: 1px solid #f3d9e7;
+      border-radius: 18px; padding: 1.4rem 1.5rem; margin-bottom: 0.9rem;
+      box-shadow: 0 8px 22px rgba(224, 85, 154, 0.07);
+    }
+    .thought-provoker { background: #fffaf0; border-color: #f0e0bd; box-shadow: none; }
+
+    .creator-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 0.2rem;
+    }
+    .creator-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+    .thought-provoker .creator-header h2 { color: #4a3a1a; }
+    .date-badge {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 600;
+      color: #c2437f; background: #ffeef6;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .thought-provoker .date-badge { color: #a07800; background: #fdf0d3; }
+    .badge-hot {
+      display: inline-block; background: #e0559a; color: #fff;
+      font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .creator-headline { font-size: 0.86rem; color: #9a7a8b; font-style: italic; margin-bottom: 0.85rem; }
+    .thought-provoker .creator-headline { color: #9a875f; }
+
+    /* ── TL;DR block ── */
+    .tldr {
+      background: #f7f2ff; border-left: 4px solid #9a86d6;
+      border-radius: 0 12px 12px 0; padding: 0.75rem 0.95rem;
+      font-size: 0.86rem; color: #3b2340; line-height: 1.68;
+      margin-bottom: 0.7rem;
+    }
+    .tldr-label {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #7a5fbd; display: block; margin-bottom: 5px;
+    }
+    .thought-provoker .tldr { background: #fffdf6; border-color: #d9b154; }
+    .thought-provoker .tldr-label { color: #a07800; }
+
+    /* ── Collapsible body ── */
+    details { margin-top: 4px; }
+    summary {
+      cursor: pointer; font-size: 0.79rem; font-weight: 700; color: #e0559a;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+      user-select: none; padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '↓ '; }
+    details[open] summary::before { content: '↑ '; }
+    details[open] summary { margin-bottom: 0.7rem; }
+    .thought-provoker summary { color: #a07800; }
+
+    .detail-body p { font-size: 0.875rem; color: #5c4a55; line-height: 1.75; margin-bottom: 0.7rem; }
+    .detail-body ul, .detail-body ol { font-size: 0.875rem; color: #5c4a55; padding-left: 1.2rem; margin-bottom: 0.7rem; }
+    .detail-body li { margin-bottom: 0.4rem; }
+    .detail-body blockquote {
+      border-left: 3px solid #f0d3e3; padding: 0.3rem 0.9rem;
+      color: #8a6b7d; font-style: italic; font-size: 0.86rem; margin: 0.5rem 0;
+    }
+
+    .creator-links { margin-top: 0.9rem; }
+    .creator-links a {
+      display: inline-block; background: #e0559a; color: #fff;
+      text-decoration: none; font-size: 0.79rem; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px;
+    }
+    .creator-links a:hover { background: #c2437f; }
+    .thought-provoker .creator-links a { background: #a07800; }
+    .thought-provoker .creator-links a:hover { background: #856300; }
+    .creator-links span { color: #e8cbdb; margin: 0 6px; }
+
+    /* ── Top pick ── */
+    .top-pick {
+      background: linear-gradient(135deg, #ffc2dd, #d9c8f5 55%, #bcd8f8);
+      border: none; border-radius: 20px;
+      padding: 1.5rem 1.6rem; margin-bottom: 1.25rem;
+      color: #3b2340;
+    }
+    .top-pick-label {
+      font-family: 'Playfair Display', serif; font-size: 0.88rem; font-style: italic;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .top-pick-content { font-size: 0.98rem; line-height: 1.68; }
+
+    /* ── No updates fallback ── */
+    .no-updates { text-align: center; padding: 3rem 1rem; font-size: 0.9rem; color: #bfa3b3; }
+
+    .footer {
+      text-align: center; padding: 1.6rem;
+      font-size: 0.8rem; color: #bfa3b3; border-top: 1px solid #f3d9e7;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 1.6rem 1rem 1.3rem; }
+      .header h1 { font-size: 1.35rem; }
+      .container { padding: 1rem 0.9rem 2.5rem; }
+      .creator, .thought-provoker, .top-pick { padding: 1.05rem 1.05rem; border-radius: 16px; }
+      .creator-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .creator-header h2 { font-size: 1.2rem; }
+      .digest-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+      .digest-nav a { flex-shrink: 0; padding: 10px 15px; }
+      .creator-links a { display: block; text-align: center; padding: 13px 18px; }
+      summary { padding: 9px 0; font-size: 0.85rem; }
+      .quiet-banner { font-size: 0.87rem; padding: 0.9rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Vivian's PM Skills Digest</h1>
+    <div class="tagline">What the best PM &amp; AI thinkers are saying</div>
+    <div class="updated">Updated Monday, December 21, 2026</div>
+  </div>
+
+  <div class="container">
+    <div class="top-pick">
+  <div class="top-pick-label">🔥 Top pick this issue</div>
+  <div class="top-pick-content">Ethan Mollick explores how AI agents are now capable of building autonomous systems with minimal human intervention, shifting the PM paradigm from feature-building to agent orchestration. This week's most urgent read for understanding what product leadership looks like when AI does the coding.</div>
+</div>
+
+<div class="digest-meta">20 thought leaders tracked &nbsp;·&nbsp; 6 had updates this issue</div>
+
+<nav class="digest-nav">
+  <a href="#mollick">Ethan Mollick</a>
+  <a href="#swyx">Swyx</a>
+  <a href="#torres">Teresa Torres</a>
+  <a href="#mironov">Rich Mironov</a>
+  <a href="#zhuo">Julie Zhuo</a>
+  <a href="#yang">Peter Yang</a>
+  <a href="#thought-provokers" class="tp-nav">📚 Thought Provokers</a>
+</nav>
+
+<div class="creator" id="mollick">
+  <div class="creator-header"><h2>Ethan Mollick</h2><span class="date-badge">December 21</span></div>
+  <div class="creator-headline">Led by Opus 5.6, things are changing fast</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>AI agents are now capable of autonomous system building with minimal human intervention. PMs must shift from managing feature backlogs to architecting agent workflows and orchestrating autonomous systems, treating agents as team members rather than tools.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Mollick documents how modern AI models—particularly Opus 5.6—have crossed a threshold where they can independently design, build, and iterate on complete systems. The systems he built ran autonomously with minimal oversight, suggesting that the traditional PM role of detailed specification and hand-holding through development is becoming obsolete.</p><p>The implication for product teams is profound: if agents can architect solutions, the PM's job becomes defining the outcome space, monitoring agent-generated systems for fitness, and deciding when to intervene. This inverts the classic waterfall/agile model where PMs specify every step.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="swyx">
+  <div class="creator-header"><h2>Basil Chatha, Jared Friedman</h2><span class="date-badge">December 21</span></div>
+  <div class="creator-headline">How Y Combinator Reinvented Itself for AI</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Y Combinator is seeing cohort companies hit $2M ARR during batch by pivoting to AI-native product strategy—moving from human-centric feature design to building for agents and autonomous workflows. The market shift is no longer about better UX; it's about building infrastructure agents actually need.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Jared Friedman reveals that YC's portfolio companies are succeeding fastest when they abandon the traditional software playbook entirely. AI coding and autonomous agents have collapsed the time-to-MVP, allowing teams to reach product-market fit in weeks instead of months. The constraint is no longer engineering capacity—it's identifying which problems agents should solve.</p><p>The strategic insight: the next market wave isn't better consumer products, it's the infrastructure and workflows that agents require. Companies winning the batch are those thinking about how agents discover, consume, and act on information rather than optimizing for human workflows.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="torres">
+  <div class="creator-header"><h2>Teresa Torres</h2><span class="date-badge">December 16</span></div>
+  <div class="creator-headline">Discussion Guide: Product Discovery Can Start from a Solution, a Need, or an Outcome</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Torres provides a team discussion framework for understanding which discovery starting point—solution, need, or outcome—is appropriate for your current context. This resource helps teams align on discovery methodology rather than defaulting to whatever feels familiar.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Torres created a discussion guide to help teams operationalize her framework around discovery entry points. Rather than prescribing one "correct" discovery approach, the guide prompts teams to reflect on their context and constraints, then choose the discovery mode that best fits their situation and maturity level.</p><p>The practical value: teams often get stuck in unproductive debate about discovery methodology. This guide shifts the conversation from "which method is better?" to "which method solves our specific problem right now?" It's a rare resource that makes frameworks actionable at the team level.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.producttalk.org/where-discovery-starts-discussion-guide/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="mironov">
+  <div class="creator-header"><h2>Richard Mironov</h2><span class="date-badge">December 18</span></div>
+  <div class="creator-headline">Some Year-End Notes</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Mironov introduces Money Story Workshops—a practice-based offering that helps PMs translate their generic money strategy into real product-specific narratives. The insight: knowing the theory of money stories is easy; executing one for your product requires deliberate practice and feedback loops.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Mironov reflects on how his published frameworks on money stories work in theory but require hands-on practice to master. He's piloting workshops designed to help PMs take the concept and apply it to their actual products, revenue models, and business contexts. The gap he's addressing is real: most PMs can read about framing product work in business terms, but few can do it fluently under pressure.</p><p>Also announced: a recorded session and in-person meetup options. For PMs struggling to translate product strategy into language that resonates with executives, this signals where the real development need sits—not in knowing the framework, but in rehearsing its application.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://www.mironov.com/yearend/" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="zhuo">
+  <div class="creator-header"><h2>Julie Zhuo</h2><span class="date-badge">December 16</span></div>
+  <div class="creator-headline">Agency in the age of agents</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Zhuo reframes agency—the human ability to make meaningful choices—as the core tension in an agentic world. PMs building agent-driven products must preserve the user's experience of choice and control, not just automate decisions. This determines whether products feel empowering or infantilizing.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Drawing on Viktor Frankl's work on meaning and choice, Zhuo argues that as AI agents take on more decisions, the PM's job is ensuring users retain a sense of agency—that their actions matter and their choices shape outcomes. The danger isn't automation itself; it's the removal of meaningful choice.</p><p>This has immediate product implications: agent-first products that eliminate user input feel worse than those that preserve decision points. Even if an agent could make 95% of decisions perfectly, users still need to understand why, to override when needed, and to feel that their preferences shaped the outcome.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://joulee.medium.com/agency-in-the-age-of-agents-df49337b2d89" target="_blank">Read →</a></div>
+</div>
+
+<div class="creator" id="yang">
+  <div class="creator-header"><h2>Karan Ahuja</h2><span class="date-badge">December 20</span></div>
+  <div class="creator-headline">I Lead Claude Duet. Here Are My 10 Favorite Use Cases</div>
+  <div class="tldr"><span class="tldr-label">TL;DR — PM Takeaway</span>Ahuja demonstrates how Claude Duet—a multi-agent communication layer—enables workflows that neither a single AI model nor a human alone could execute efficiently. The model: agents as team members with specialized capabilities, not as a singular assistant replacing humans.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Ahuja walks through 10 real use cases at Anthropic where Duet's channel-based agent communication model is driving tangible work. The key insight is that multi-agent systems work best when agents have distinct roles and can communicate asynchronously—much like actual team workflows. This is different from the typical chatbot model where one AI responds to one human query.</p><p>For PMs: this demonstrates that agent-native product design is about creating communication protocols between specialized agents, not just making single agents smarter. The constraint isn't intelligence; it's orchestration and context passing.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://creatoreconomy.so/p/claude-duet-10-favorite-use-cases-karan-ahuja" target="_blank">Read →</a></div>
+</div>
+
+<div class="thought-provoker" id="thought-provokers">
+  <div class="creator-header"><h2>Wes Kao</h2><span class="date-badge">May 27, 2026</span></div>
+  <div class="creator-headline">Worth your time regardless of when it was published</div>
+  <div class="tldr"><span class="tldr-label">Why it's worth your time</span>In a week focused on AI agents and autonomous systems, Kao's piece on body language and non-verbal signals is a timely reminder that how you communicate strategy matters as much as what you say. For PMs leading team transitions to AI-native workflows, credibility depends on consistency between message and delivery.</div>
+  <details><summary>Read more</summary>
+  <div class="detail-body"><p>Kao examines the often-overlooked role of body language in executive communication. Many PMs master the content of their pitch but underestimate how physical presence, tone, and demeanor either reinforce or undermine the message. In meetings where you're proposing a shift to agent-based product strategy—a change many teams resist—your non-verbal confidence can determine buy-in.</p></div>
+  </details>
+  <div class="creator-links"><a href="https://newsletter.weskao.com/p/eq-is-not-just-about-what-you-say" target="_blank">Read →</a></div>
+</div>
+  </div>
+
+  <div class="footer">
+    Updates every Monday &amp; Thursday &nbsp;·&nbsp; Tracking 20 PM &amp; AI thought leaders
+  </div>
+
+</body>
+</html>
